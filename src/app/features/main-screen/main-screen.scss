@@ -1,6 +1,7 @@
 .container {
   width: 100%;
   height: calc(100vh - 38px);
+  
 
   display: flex;
   justify-content: center;
@@ -11,6 +12,7 @@
   .dex {
     width: 1000px;
     height: auto;
+    min-height: 800px;
     display: flex;
     flex-direction: column;
 
@@ -64,4 +66,16 @@
   color: #9b1c1c;
   background: #fee2e2;
   text-align: center;
+}
+// media querie para wdith menor de 1024px
+@media (max-width: 1024px) {
+  .container{
+    padding: 10px;
+    height: auto;
+    .body{
+      flex-direction: column-reverse;
+     align-items: center;
+      max-height: none !important;
+    }
+  }
 }

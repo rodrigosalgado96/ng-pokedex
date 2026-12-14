@@ -6,22 +6,36 @@
 
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
 
   font-size: 40px;
 
+  
+    poke-red-label {
+      width: 100%;
+      height: 80px;
+
+      input {
+        height: 40px;
+        width: 60%;
+        font-size: 20px;
+        background-color: white;
+        border: 5px solid #f898a0;
+      }
+    }
+
   .list {
     width: 95%;
     overflow-y: auto;
-    height: 100%;
+    height: calc(100% - 40px);
 
     color: #585850;
     text-shadow: 2px 2px #a8b8b8;
 
     cursor: pointer;
 
-    .pokemon {
+    .pokemon-item {
       display: flex;
       width: 100%;
 
@@ -50,6 +64,17 @@
     &::-webkit-scrollbar-thumb {
       background-color: #3850c8;
       border: 2px solid #98a8b8;
+    }
+  }
+}
+
+
+@media (max-width: 1024px) {
+  .container{
+    max-height: 400px;
+    gap: 10px;
+    .list{
+      max-height: 600px;
     }
   }
 }

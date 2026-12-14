@@ -9,7 +9,7 @@
   <div class="list">
     @for (pokemon of pokemonList(); track pokemon.id) {
       <div
-        class="pokemon"
+        class="pokemon-item"
         (click)="selectPokemon(pokemon)"
         [class.is-selected]="selectedPokemon() === pokemon.name"
       >
