@@ -18,15 +18,7 @@ export class PokedexService {
       .get<PokedexListResponse>(`${this.apiUrl}pokemon?offset=${offset}&limit=${limit}`)
       .pipe(
         map((res) => {
-          return {
-            count: res.count,
-            next: res.next,
-            previous: res.previous,
-            pokemon: res.results.map((item) => ({
-              id: Number(item.url.split('/')[item.url.split('/').length - 2]),
-              name: capitalizeFirstLetter(item.name),
-            })),
-          };
+          return this.mapPokedexList(res);
         }),
       );
   }
@@ -44,6 +36,18 @@ export class PokedexService {
       weight: response.weight,
       sprite: response.sprites.versions['generation-iii'].emerald.front_default,
       types: response.types.map(({ type }) => type.name),
+    };
+  }
+
+  private mapPokedexList(response: PokedexListResponse): PokedexList {
+    return {
+      count: response.count,
+      next: response.next,
+      previous: response.previous,
+      pokemon: response.results.map((item) => ({
+        id: Number(item.url.split('/')[item.url.split('/').length - 2]),
+        name: capitalizeFirstLetter(item.name),
+      })),
     };
   }
 }

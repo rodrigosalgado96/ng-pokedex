@@ -1,9 +1,9 @@
-import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { List } from './list/list';
 import { Info } from './info/info';
-import { PokedexService } from '../../shared/services/pokedex.service';
-import { Pokemon } from '../../shared/models/pokemon.model';
-import { PokedexListItem } from '../../shared/models/pokedex.model';
+import { Store } from '@ngrx/store';
+import { PokedexActions } from './state/pokedex.actions';
+import { pokedexFeature, selectFilteredPokemonList } from './state/pokedex.reducer';
 
 @Component({
   selector: 'poke-main-screen',
@@ -12,29 +12,25 @@ import { PokedexListItem } from '../../shared/models/pokedex.model';
   styleUrl: './main-screen.scss',
 })
 export class MainScreen implements OnInit {
-  private pokedexService = inject(PokedexService);
+  private readonly store = inject(Store);
 
-  pokemonList: WritableSignal<PokedexListItem[]> = signal([]);
-
-  selectedPokemon: WritableSignal<Pokemon | null> = signal(null);
+  readonly pokemonList = this.store.selectSignal(selectFilteredPokemonList);
+  readonly selectedPokemon = this.store.selectSignal(pokedexFeature.selectSelectedPokemon);
+  readonly error = this.store.selectSignal(pokedexFeature.selectError);
 
   ngOnInit(): void {
-    this.loadPokemonList();
-  }
-
-  private loadPokemonList() {
-    this.pokedexService.getPokemonList(0, 151).subscribe((data) => {
-      this.pokemonList.update((value) => [...value, ...data.pokemon]);
-    });
+    this.store.dispatch(PokedexActions.loadPokemonList());
   }
 
   getPokemonDetails(pokemonName: string): void {
     if (this.selectedPokemon()?.name === pokemonName) {
-      this.selectedPokemon.set(null);
+      this.store.dispatch(PokedexActions.clearSelectedPokemon());
       return;
     }
-    this.pokedexService.getPokemonDetails(pokemonName).subscribe((data: Pokemon) => {
-      this.selectedPokemon.set(data);
-    });
+    this.store.dispatch(PokedexActions.loadPokemonDetails({ pokemonName }));
+  }
+
+  filterPokemonList(term: string): void {
+    this.store.dispatch(PokedexActions.filterPokemonList({ term }));
   }
 }

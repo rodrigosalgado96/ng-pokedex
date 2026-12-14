@@ -1,4 +1,11 @@
 <div class="container">
+  <poke-red-label>
+    <input
+      type="text"
+      placeholder="Search for a Pokémon"
+      (input)="onSearch($event)"
+    />
+  </poke-red-label>
   <div class="list">
     @for (pokemon of pokemonList(); track pokemon.id) {
       <div

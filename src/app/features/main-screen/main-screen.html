@@ -1,12 +1,16 @@
 <div class="container">
   <div class="dex">
     <div class="header">Kanto Pokédex</div>
+    @if (error()) {
+      <div class="error" role="alert">{{ error() }}</div>
+    }
     <div class="body">
       <poke-info [pokemon]="selectedPokemon()"></poke-info>
       <poke-list
         [pokemonList]="pokemonList()"
         [selectedPokemon]="selectedPokemon()?.name ?? null"
         (emitSelectedPokemon)="getPokemonDetails($event)"
+        (emiteSearchTerm)="filterPokemonList($event)"
       ></poke-list>
     </div>
     <div class="footer">Pokemon Company</div>
