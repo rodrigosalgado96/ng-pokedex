@@ -1,3 +1,4 @@
+import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { RedLabel } from './red-label';
@@ -8,9 +9,9 @@ describe('RedLabel', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RedLabel]
-    })
-    .compileComponents();
+      imports: [RedLabel],
+      providers: [provideZonelessChangeDetection()],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RedLabel);
     component = fixture.componentInstance;

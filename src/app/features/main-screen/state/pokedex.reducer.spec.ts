@@ -46,4 +46,29 @@ describe('Pokedex reducer', () => {
       { id: 25, name: 'Pikachu' },
     ]);
   });
+
+  it('handles list loading and detail transitions', () => {
+    const pokemon = { name: 'Pikachu', height: 4, weight: 60, sprite: null, types: ['electric'] };
+
+    const loading = pokedexFeature.reducer(initialPokedexState, PokedexActions.loadPokemonList());
+    const detailsLoading = pokedexFeature.reducer(
+      loading,
+      PokedexActions.loadPokemonDetails({ pokemonName: 'Pikachu' }),
+    );
+    const detailsSuccess = pokedexFeature.reducer(
+      detailsLoading,
+      PokedexActions.loadPokemonDetailsSuccess({ pokemon }),
+    );
+    const detailsFailure = pokedexFeature.reducer(
+      detailsSuccess,
+      PokedexActions.loadPokemonDetailsFailure({ error: 'Details failed' }),
+    );
+    const cleared = pokedexFeature.reducer(detailsFailure, PokedexActions.clearSelectedPokemon());
+
+    expect(loading.listLoading).toBeTrue();
+    expect(detailsLoading.detailsLoading).toBeTrue();
+    expect(detailsSuccess.selectedPokemon).toEqual(pokemon);
+    expect(detailsFailure.error).toBe('Details failed');
+    expect(cleared.selectedPokemon).toBeNull();
+  });
 });
