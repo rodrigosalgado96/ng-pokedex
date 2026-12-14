@@ -1,0 +1,14 @@
+<div class="container">
+  <div class="list">
+    @for (pokemon of pokemonList(); track pokemon.id) {
+      <div
+        class="pokemon"
+        (click)="selectPokemon(pokemon)"
+        [class.is-selected]="selectedPokemon() === pokemon.name"
+      >
+        <span class="id">{{ formatId(pokemon.id) }}</span>
+        <span class="name">{{ pokemon.name }}</span>
+      </div>
+    }
+  </div>
+</div>

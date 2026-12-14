@@ -1,0 +1,19 @@
+mat-toolbar {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+
+  span {
+    font-family: 'Cinzel', serif;
+  }
+
+  .dark-theme & {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

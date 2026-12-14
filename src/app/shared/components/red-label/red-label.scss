@@ -1,0 +1,58 @@
+.red-label {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  padding: 10px 15px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: polygon(
+      10px 0,
+      calc(100% - 10px) 0,
+      calc(100% - 10px) 5px,
+      calc(100% - 5px) 5px,
+      calc(100% - 5px) 10px,
+      100% 10px,
+      100% calc(100% - 10px),
+      calc(100% - 5px) calc(100% - 10px),
+      calc(100% - 5px) calc(100% - 5px),
+      calc(100% - 10px) calc(100% - 5px),
+      calc(100% - 10px) 100%,
+      10px 100%,
+      10px calc(100% - 5px),
+      5px calc(100% - 5px),
+      5px calc(100% - 10px),
+      0 calc(100% - 10px),
+      0 10px,
+      5px 10px,
+      5px 5px,
+      10px 5px
+    );
+  }
+
+  &::before {
+    inset: 0;
+    background: black;
+  }
+
+  &::after {
+    inset: 5px;
+    background: #e83030;
+  }
+}
+
+:host(.name) .red-label {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  box-sizing: border-box;
+}

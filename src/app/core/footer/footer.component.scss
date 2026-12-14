@@ -1,0 +1,30 @@
+.footer {
+  background-color: #f5f5f5;
+  padding: 10px 0;
+  text-align: center;
+  border-top: 1px solid #e0e0e0;
+  margin-top: auto;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  
+  &.dark-theme {
+    background-color: #1e1e1e;
+    border-top: 1px solid #333;
+  }
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.footer p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+  
+  .dark-theme & {
+    color: #aaa;
+  }
+}

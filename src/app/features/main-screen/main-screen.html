@@ -1,0 +1,14 @@
+<div class="container">
+  <div class="dex">
+    <div class="header">Kanto Pokédex</div>
+    <div class="body">
+      <poke-info [pokemon]="selectedPokemon()"></poke-info>
+      <poke-list
+        [pokemonList]="pokemonList()"
+        [selectedPokemon]="selectedPokemon()?.name ?? null"
+        (emitSelectedPokemon)="getPokemonDetails($event)"
+      ></poke-list>
+    </div>
+    <div class="footer">Pokemon Company</div>
+  </div>
+</div>

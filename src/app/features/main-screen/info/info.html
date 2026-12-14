@@ -1,0 +1,22 @@
+<div class="container">
+  @if (pokemon()) {
+    <poke-red-label class="name"
+      ><span>{{ pokemon()!.name }}</span></poke-red-label
+    >
+
+    <img [src]="pokemon()!.sprite" [alt]="pokemon()!.name" />
+    <poke-red-label>
+      <div class="description">
+        <!-- <span
+          >HT: {{ pokemon()!.height }}' <br />
+          WT: {{ pokemon()!.weight }} lbs.</span
+        > -->
+        @for (type of pokemon()!.types; track type) {
+          <poke-type-chip [type]="type"></poke-type-chip>
+        }
+      </div>
+    </poke-red-label>
+  } @else {
+    <img class="pokeball" src=".././../../../assets/images/pokeball.png" alt="" />
+  }
+</div>

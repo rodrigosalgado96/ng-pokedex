@@ -1,0 +1,55 @@
+.container {
+  width: 500px;
+  height: 100%;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 40px;
+
+  .list {
+    width: 95%;
+    overflow-y: auto;
+    height: 100%;
+
+    color: #585850;
+    text-shadow: 2px 2px #a8b8b8;
+
+    cursor: pointer;
+
+    .pokemon {
+      display: flex;
+      width: 100%;
+
+      &.is-selected .name {
+        background-color: #5870f8;
+        color: #585850;
+      }
+
+      .id {
+        width: 20%;
+        text-align: center;
+        background-color: #e83030;
+        border-right: 5px solid #f898a0;
+      }
+      .name {
+        width: 80%;
+        text-align: left;
+        padding-left: 10px;
+        background-color: #f8f8f8;
+      }
+    }
+
+    &::-webkit-scrollbar {
+      width: 10px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background-color: #3850c8;
+      border: 2px solid #98a8b8;
+    }
+  }
+}

@@ -1,0 +1,60 @@
+.container {
+  width: 500px;
+  height: 100%;
+  padding: 10px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+
+  .pokeball {
+    width: 300px;
+    height: 300px;
+    margin: auto;
+  }
+  .name {
+    height: 75px;
+
+    span {
+      height: 85% !important;
+    }
+  }
+
+  .description {
+    display: flex;
+    // flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+
+    span {
+      font-size: 30px !important;
+      white-space: nowrap;
+    }
+  }
+
+  poke-red-label span {
+    min-width: 70%;
+
+    background-color: white;
+    border: 5px solid #f898a0;
+
+    font-size: 50px;
+    color: #585850;
+    text-shadow: 2px 2px #a8b8b8;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  img {
+    height: 300px;
+  }
+
+  poke-red-label {
+    width: 80%;
+  }
+}
